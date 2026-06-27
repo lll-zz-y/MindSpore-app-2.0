@@ -1,0 +1,5 @@
+# ninja log v5
+0	13	0	clean	8b6eb38772ef9922
+10	647	8042224117870052	CMakeFiles/semanticseg.dir/src/main/cpp/MSNetWork.cpp.o	d0cbadddf6198d81
+1	835	8042224119750749	CMakeFiles/semanticseg.dir/src/main/cpp/FaceDetectNetNative.cpp.o	3c6945d053ad69c1
+836	923	8042224120756351	../../../../libs/arm64-v8a/libsemanticseg.so	ca718b897ddc183c

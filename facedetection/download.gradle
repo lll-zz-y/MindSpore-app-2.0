@@ -1,0 +1,29 @@
+def targetModelFile = "src/main/assets/model/face_stick.ms"
+def modelDownloadUrl = "https://download.mindspore.cn/model_zoo/official/lite/face_lite/face_stick.ms"
+
+task downloadFaceModelFile(type: DownloadUrlTask) {
+    doFirst {
+        println "Downloading face detection model from ${modelDownloadUrl}"
+    }
+    sourceUrl = "${modelDownloadUrl}"
+    target = file("${targetModelFile}")
+}
+
+if (file("${targetModelFile}").exists()) {
+    downloadFaceModelFile.enabled = false
+}
+
+preBuild.dependsOn downloadFaceModelFile
+
+class DownloadUrlTask extends DefaultTask {
+    @Input
+    String sourceUrl
+
+    @OutputFile
+    File target
+
+    @TaskAction
+    void download() {
+        ant.get(src: sourceUrl, dest: target)
+    }
+}

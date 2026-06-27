@@ -1,0 +1,29 @@
+def targetModelFile = "src/main/assets/model/deeplabv3.ms"
+def modelDownloadUrl = "https://download.mindspore.cn/model_zoo/official/lite/deeplabv3_lite/deeplabv3.ms"
+
+task downloadSegModelFile(type: DownloadUrlTask) {
+    doFirst {
+        println "Downloading DeepLabV3 segmentation model from ${modelDownloadUrl}"
+    }
+    sourceUrl = "${modelDownloadUrl}"
+    target = file("${targetModelFile}")
+}
+
+if (file("${targetModelFile}").exists()) {
+    downloadSegModelFile.enabled = false
+}
+
+preBuild.dependsOn downloadSegModelFile
+
+class DownloadUrlTask extends DefaultTask {
+    @Input
+    String sourceUrl
+
+    @OutputFile
+    File target
+
+    @TaskAction
+    void download() {
+        ant.get(src: sourceUrl, dest: target)
+    }
+}
